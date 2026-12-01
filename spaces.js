@@ -67,7 +67,7 @@
       <input id=${id}-n type=range min=0 max=${max} step=1>
     </div>
     <div class=fs-cost></div>
-    <p class=fs-note>How the scans are processed (cloud or a PC in the residence, night queue or instant) and who scans are set once for every scan in <button type=button class=link-b data-feature=shared>Scan setup</button>, in the Delivery group.</p>`;
+    <p class=fs-note>How the scans are processed (night queue or instant) and who scans are set once for every scan in <button type=button class=link-b data-feature=shared>Scan setup</button>, in the Delivery group.</p>`;
   const volumeRefresh = (ctx, id, cfg, proc, what) => {
     const el = ctx.el; const own = B.ownPc(B.state);
     el.querySelector(`#${id}-n`).value = cfg.n; el.querySelector(`#${id}-no`).textContent = cfg.n;
@@ -104,7 +104,7 @@
           <li><h4>Walk the park</h4><p>The whole territory from drone and ground photos: move between buildings and outdoor works, follow routes for tours, open a work from where it stands.</p></li>
           <li><h4>Every show stays</h4><p>Each exhibition is scanned before it closes. The archive stops being a list of photos and becomes halls you can walk.</p></li>
           <li><h4>One slider</h4><p>Every hall has a timeline: the date and the name of each show, and the same room changing as you drag.</p></li>
-          <li><h4>Same pipeline</h4><p>The cameras, the drone and the processing are the ones used for artwork scans; a residence PC, if there is one, processes all of it.</p></li>
+          <li><h4>Same pipeline</h4><p>The cameras, the drone and the processing are the ones used for artwork scans, in the same cloud queue.</p></li>
         </ul>
       </section>
       <section class=fs-sec>
@@ -166,7 +166,7 @@
           <li><h4>Before you apply</h4><p>An applicant walks an empty studio in 3D: size, light, walls and doors, before sending the application.</p></li>
           <li><h4>From artist to artist</h4><p>Studios are scanned when a resident moves in and when they leave. Each artist's trace in the place is kept.</p></li>
           <li><h4>A residency archive</h4><p>The timeline of a studio becomes part of the residency's history, linked to the artists' pages.</p></li>
-          <li><h4>Same pipeline</h4><p>The same cameras and processing as artwork scans; a residence PC, if there is one, processes all of it.</p></li>
+          <li><h4>Same pipeline</h4><p>The same cameras and processing as artwork scans, in the same cloud queue.</p></li>
         </ul>
       </section>
       <section class=fs-sec>

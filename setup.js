@@ -1,4 +1,4 @@
-// Scan setup: who scans and where every scan is processed (cloud, or a PC and NAS in the residence).
+// Scan setup: who scans and how every scan is processed (in the cloud; the residence PC option was removed 1 Dec 2026).
 // One card in the Delivery group, shown once any scan is picked; set here once for artworks, the park,
 // halls and studios, and counted once in the totals.
 (() => {
@@ -28,20 +28,20 @@
       <section class=fs-sec>
         <p class=kicker>PVF Scan · Setup</p>
         <h2 id=${hid}>One setup for every scan</h2>
-        <p class=big>Artworks, the park, the halls and the studios are all scanned with the same pipeline. Who scans, and where the scans are processed, is decided here once and counted once in the totals.</p>
+        <p class=big>Artworks, the park, the halls and the studios are all scanned with the same pipeline. Who scans, and how the scans are processed, is decided here once and counted once in the totals.</p>
       </section>
       <section class=fs-sec>
         <h3>Why one place</h3>
         <ul class=fs-why>
-          <li><h4>Counted once</h4><p>Training, the cloud setup or the residence PC are paid for once, however many kinds of scan are switched on.</p></li>
-          <li><h4>Cloud or residence</h4><p>Pay per processed scan in the cloud, or process everything on a PC in the residence and keep only the results in the cloud.</p></li>
-          <li><h4>Night or instant</h4><p>The night queue (${esc(SC.nightWindow)}) is cheaper; instant processing costs more. The residence PC works through the night for free.</p></li>
+          <li><h4>Counted once</h4><p>Training and the cloud setup are paid for once, however many kinds of scan are switched on.</p></li>
+          <li><h4>In the cloud</h4><p>Sources, processing and results live in the cloud. LOCO pays per processed scan and keeps no hardware.</p></li>
+          <li><h4>Night or instant</h4><p>The night queue (${esc(SC.nightWindow)}) is cheaper; instant processing costs more.</p></li>
           <li><h4>Load in view</h4><p>The last step adds up the computer time a month from the volumes set in each presentation.</p></li>
         </ul>
       </section>`,
     steps: [
       { step: 'Who', title: 'Who scans', desc: 'We train one or two people from the LOCO team. Or open it to the community too: members scan their own works and upload them from My LOCO.', dec: K.shared('who') },
-      { step: 'Processing', title: 'Processing and storage', desc: 'Everything in the cloud, or sources and processing on a PC and NAS in the residence with only the results in the cloud.', dec: K.shared('proc'), body: K.flowsHtml() },
+      { step: 'Processing', title: 'Processing and storage', desc: 'Storage, the processing queue, the CDN and private links are set up in the cloud.', dec: K.shared('proc'), body: K.flowsHtml() },
       { step: 'Load', title: 'Processing load', desc: 'Computer time a month from the volumes set for artworks, halls and studios.', body: `<div class=vol-m role=radiogroup aria-label="When to process">
           <label><input type=radio name=setupmode value=night> Night queue ${esc(SC.nightWindow)}</label>
           <label><input type=radio name=setupmode value=instant> Instant</label></div>

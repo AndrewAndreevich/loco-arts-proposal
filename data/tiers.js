@@ -335,7 +335,6 @@ decisions: [
           id: 'proc', feature: 'shared', dependsOnAny: ['artworks.scan', 'exhibitions.ex3d', 'exhibitions.park=3d', 'studios.studio3d'], label: 'Processing and storage',
           choices: [
             { id: 'cloud', label: 'Cloud', hours: 4, tiers: ['E', 'S', 'F'], services: ['scansrc'], note: 'Storage buckets, the processing queue, the CDN and private links set up in the cloud; pay per processed work' },
-            { id: 'hybrid', label: 'Hybrid: PC + NAS in the residence, results in the cloud', hours: 29, tiers: [], oneTime: true, services: ['scanbackup'], note: 'Sources and processing for every scan (works, park, halls, studios) stay in the residence; only the results go to the cloud for the site and members' },
           ],
         },
         {

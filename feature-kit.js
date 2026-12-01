@@ -226,14 +226,12 @@
     return `<div class=flows>
       <div class=flow data-flow=cloud>${icon(14)}<p class=fl-h>Cloud</p>
         <ol><li>Team or members upload</li><li>Cloud<small>sources · processing · results</small></li><li>Site and members</li></ol></div>
-      <div class=flow data-flow=hybrid>${icon(15)}<p class=fl-h>Hybrid</p>
-        <ol><li>Upload<small>residence Wi-Fi, or the My LOCO inbox</small></li><li>Residence: NAS ${SC.nasTb} TB + PC<small>sources · processing</small></li><li>Cloud<small>results only, through a CDN</small></li><li>Site and members</li></ol></div>
     </div>
-    <p class=fs-note>One setup for every scan: works, the park, halls and studios. The residence server never serves the site itself: visitors load the scans from the cloud.</p>`;
+    <p class=fs-note>One setup for every scan: works, the park, halls and studios. Sources, processing and results all live in the cloud.</p>`;
   };
   const sharedSteps = (off) => [
     { step: 'Who', title: 'Who scans', desc: 'We train one or two people from the LOCO team. Or open it to the community too: members scan their own works and upload them from My LOCO. The same for every kind of scan.', dec: shared('who'), offText: off },
-    { step: 'Processing', title: 'Processing and storage', desc: 'For every scan: everything in the cloud, or sources and processing on a PC and NAS in the residence with only the results in the cloud.', dec: shared('proc'), body: flowsHtml(), offText: off },
+    { step: 'Processing', title: 'Processing and storage', desc: 'For every scan: sources, processing and results in the cloud.', dec: shared('proc'), body: flowsHtml(), offText: off },
   ];
   // the flows show the processing that is chosen
   const showFlows = (el) => {

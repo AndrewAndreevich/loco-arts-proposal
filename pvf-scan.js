@@ -65,7 +65,7 @@
       <input id=fs-n type=range min=0 max=200 step=5>
     </div>
     <div class=fs-cost></div>
-    <p class=fs-note>How the scans are processed (cloud or a PC in the residence, night queue or instant) and who scans are set once for every scan in <button type=button class=link-b data-feature=shared>Scan setup</button>, in the Delivery group.</p>`;
+    <p class=fs-note>How the scans are processed (night queue or instant) and who scans are set once for every scan in <button type=button class=link-b data-feature=shared>Scan setup</button>, in the Delivery group.</p>`;
 
   let painted = false;
   K.makeFeature({
