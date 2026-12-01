@@ -8,16 +8,16 @@
  *   services– monthly third-party costs the group always needs.
  *   decisions[].choices[] – alternatives; `tiers` lists which tiers use that choice by default
  *             (empty = possible alternative, not part of any tier); `pages` = extra screens it adds.
- * Check: Essential 400 h, Signature 636 h, Flagship 884 h.
+ * Check: Essential 320 h, Signature 509 h, Flagship 706 h (all hours cut by ~20 % on 1 Dec 2026; before: 400 / 636 / 884).
  */
 window.LOCO_DATA = {
   rate: 25,
   hoursPerWeek: 70,
   supportMonths: 6, // support after launch: a pool of hours used over these months
   tiers: [
-    { id: 'E', name: 'Essential', price: 10000, weeks: 6, color: 'lime' },
-    { id: 'S', name: 'Signature', price: 15000, weeks: 8, color: 'sky' },
-    { id: 'F', name: 'Flagship', price: 20000, weeks: 12, color: 'orange' },
+    { id: 'E', name: 'Essential', price: 8000, weeks: 6, color: 'lime' },
+    { id: 'S', name: 'Signature', price: 12000, weeks: 8, color: 'sky' },
+    { id: 'F', name: 'Flagship', price: 16000, weeks: 12, color: 'orange' },
   ],
   services: {
     hosting: { name: 'Hosting + CDN', min: 30, max: 60 },
@@ -50,32 +50,32 @@ window.LOCO_DATA = {
   },
   groups: [
     {
-      id: 'home', name: 'Homepage', color: 'pink', hours: 12,
-      pages: [{ id: 'P01', name: 'Home', kind: 'home', h: 12, to: ['P02', 'P04', 'P07', 'P12', 'P22', 'P25'] }],
+      id: 'home', name: 'Homepage', color: 'pink', hours: 10,
+      pages: [{ id: 'P01', name: 'Home', kind: 'home', h: 10, to: ['P02', 'P04', 'P07', 'P12', 'P22', 'P25'] }],
       decisions: [],
     },
     {
-      id: 'artists', name: 'Artists', color: 'orange', hours: 16,
+      id: 'artists', name: 'Artists', color: 'orange', hours: 12,
       pages: [
-        { id: 'P02', name: 'Artists — directory', kind: 'list', h: 8, to: ['P03'] },
-        { id: 'P03', name: 'Artist profile', kind: 'detail', h: 8, to: ['P05', 'P22'] },
+        { id: 'P02', name: 'Artists — directory', kind: 'list', h: 6, to: ['P03'] },
+        { id: 'P03', name: 'Artist profile', kind: 'detail', h: 6, to: ['P05', 'P22'] },
       ],
       decisions: [],
     },
     {
-      id: 'artworks', name: 'Artworks', color: 'green', hours: 12, services: ['storage'],
+      id: 'artworks', name: 'Artworks', color: 'green', hours: 9, services: ['storage'],
       pages: [
-        { id: 'P04', name: 'Artworks — catalogue', kind: 'list', h: 6, to: ['P05'] },
-        { id: 'P05', name: 'Artwork detail', kind: 'detail', h: 3, to: ['P06'] },
-        { id: 'P06', name: 'Artwork inquiry', kind: 'form', h: 3, to: ['P37'] },
+        { id: 'P04', name: 'Artworks — catalogue', kind: 'list', h: 5, to: ['P05'] },
+        { id: 'P05', name: 'Artwork detail', kind: 'detail', h: 2, to: ['P06'] },
+        { id: 'P06', name: 'Artwork inquiry', kind: 'form', h: 2, to: ['P37'] },
       ],
       decisions: [
         {
           id: 'aa', label: 'Artwork Archive data',
           choices: [
-            { id: 'embed', label: 'Embed widget', hours: 4, tiers: [], note: 'Artwork Archive’s own look; no LOCO filters, search or EN / GE' },
-            { id: 'import', label: 'Scheduled import into CMS', hours: 20, tiers: ['E', 'S', 'F'], note: 'LOCO keeps entering data only in Artwork Archive; CSV as fallback' },
-            { id: 'api', label: 'Direct API', hours: 26, tiers: [], note: 'Only if Artwork Archive grants API access' },
+            { id: 'embed', label: 'Embed widget', hours: 3, tiers: [], note: 'Artwork Archive’s own look; no LOCO filters, search or EN / GE' },
+            { id: 'import', label: 'Scheduled import into CMS', hours: 16, tiers: ['E', 'S', 'F'], note: 'LOCO keeps entering data only in Artwork Archive; CSV as fallback' },
+            { id: 'api', label: 'Direct API', hours: 21, tiers: [], note: 'Only if Artwork Archive grants API access' },
           ],
         },
         // PVF Scan: how artworks look on the site. Shown on the page as one feature with its own presentation
@@ -84,40 +84,40 @@ window.LOCO_DATA = {
           id: 'scan', feature: 'scan', label: 'How artworks look on the site',
           choices: [
             { id: 'gallery', label: 'Gallery: photos as they are', hours: 2, tiers: ['E'], note: 'LOCO photographs a work and attaches the photos; swipe gallery with a full-screen lightbox' },
-            { id: 'flat', label: 'PVF Scan · Flat', hours: 30, tiers: ['S'], services: ['scanstore', 'scanproc'], note: '10–20 close-up frames stitched into one flat, distortion-free image in super resolution; deep zoom down to the brushstroke, real size in cm', pages: [{ id: 'S02', name: 'Deep-zoom viewer', kind: 'viewer', h: 24, desc: 'Full-screen PVF Scan of the work: deep zoom into the super-resolution image, real size, scale bar; opens from the artwork detail.', from: 'P05' }] },
-            { id: 'object', label: 'PVF Scan · Flat + Object', hours: 78, tiers: ['F'], services: ['scanstore', 'scanproc'], note: 'Everything in Flat, plus 3D scans of sculptures and objects: a 3D view on the artwork page and automatic renders for cards', pages: [{ id: 'S02', name: 'Deep-zoom viewer', kind: 'viewer', h: 24, desc: 'Full-screen PVF Scan of the work: deep zoom into the super-resolution image, real size, scale bar; opens from the artwork detail.', from: 'P05' }, { id: 'F04', name: 'Artwork 3D view', kind: 'viewer', h: 32, desc: '3D scan of a sculpture or object (Gaussian Splatting): orbit, zoom, renders; opens from the artwork detail.', from: 'P05' }] },
+            { id: 'flat', label: 'PVF Scan · Flat', hours: 24, tiers: ['S'], services: ['scanstore', 'scanproc'], note: '10–20 close-up frames stitched into one flat, distortion-free image in super resolution; deep zoom down to the brushstroke, real size in cm', pages: [{ id: 'S02', name: 'Deep-zoom viewer', kind: 'viewer', h: 19, desc: 'Full-screen PVF Scan of the work: deep zoom into the super-resolution image, real size, scale bar; opens from the artwork detail.', from: 'P05' }] },
+            { id: 'object', label: 'PVF Scan · Flat + Object', hours: 62, tiers: ['F'], services: ['scanstore', 'scanproc'], note: 'Everything in Flat, plus 3D scans of sculptures and objects: a 3D view on the artwork page and automatic renders for cards', pages: [{ id: 'S02', name: 'Deep-zoom viewer', kind: 'viewer', h: 19, desc: 'Full-screen PVF Scan of the work: deep zoom into the super-resolution image, real size, scale bar; opens from the artwork detail.', from: 'P05' }, { id: 'F04', name: 'Artwork 3D view', kind: 'viewer', h: 26, desc: '3D scan of a sculpture or object (Gaussian Splatting): orbit, zoom, renders; opens from the artwork detail.', from: 'P05' }] },
           ],
         },
         {
           id: 'progress', feature: 'scan', dependsOn: 'scan', label: 'Progress of a work over time',
           choices: [
             { id: 'single', label: 'One scan per work', hours: 0, tiers: ['E'], note: 'Nothing extra to build: each work shows its latest scan' },
-            { id: 'timeline', label: 'Progress timeline', hours: 20, tiers: ['S', 'F'], note: 'The same work scanned again over time; a slider on the artwork page shows how it changed. For flat works and objects' },
+            { id: 'timeline', label: 'Progress timeline', hours: 16, tiers: ['S', 'F'], note: 'The same work scanned again over time; a slider on the artwork page shows how it changed. For flat works and objects' },
           ],
         },
       ],
     },
     {
-      id: 'exhibitions', name: 'Exhibitions & Open-Air Gallery', color: 'lime', hours: 20,
+      id: 'exhibitions', name: 'Exhibitions & Open-Air Gallery', color: 'lime', hours: 15,
       pages: [
-        { id: 'P07', name: 'Exhibitions — overview', kind: 'list', h: 5, to: ['P08', 'P09', 'P10'] },
-        { id: 'P08', name: 'Exhibition detail', kind: 'detail', h: 4, to: ['P05', 'P14'] },
-        { id: 'P09', name: 'Past exhibitions archive', kind: 'list', h: 3, to: ['P08'] },
-        { id: 'P10', name: 'Open-Air Gallery — overview', kind: 'list', h: 4, to: ['P11'] },
-        { id: 'P11', name: 'Open-Air work detail', kind: 'detail', h: 4, to: ['P03'] },
+        { id: 'P07', name: 'Exhibitions — overview', kind: 'list', h: 4, to: ['P08', 'P09', 'P10'] },
+        { id: 'P08', name: 'Exhibition detail', kind: 'detail', h: 3, to: ['P05', 'P14'] },
+        { id: 'P09', name: 'Past exhibitions archive', kind: 'list', h: 2, to: ['P08'] },
+        { id: 'P10', name: 'Open-Air Gallery — overview', kind: 'list', h: 3, to: ['P11'] },
+        { id: 'P11', name: 'Open-Air work detail', kind: 'detail', h: 3, to: ['P03'] },
       ],
       decisions: [
         {
           id: 'park', feature: 'exhibits', label: 'Park map: the outdoor territory',
           choices: [
             { id: 'static', label: 'Static masterplan image', hours: 2, tiers: ['E'] },
-            { id: '2d', label: 'Interactive 2D masterplan', hours: 42, tiers: ['S'], pages: [{ id: 'S01', name: 'LOCO Park masterplan', kind: 'map', h: 42, desc: 'Interactive 2D LOCO Park masterplan: buildings and art objects linked to exhibitions, works and programs.', from: 'P10' }] },
+            { id: '2d', label: 'Interactive 2D masterplan', hours: 34, tiers: ['S'], pages: [{ id: 'S01', name: 'LOCO Park masterplan', kind: 'map', h: 34, desc: 'Interactive 2D LOCO Park masterplan: buildings and art objects linked to exhibitions, works and programs.', from: 'P10' }] },
             {
-              id: '3d', label: '2D map + 3D scan of the park with navigation', hours: 152, tiers: ['F'], services: ['splat'],
+              id: '3d', label: '2D map + 3D scan of the park with navigation', hours: 122, tiers: ['F'], services: ['splat'],
               note: 'Drone and ground photos become a 3D scan of the park: walk it, routes, works and buildings as points, the 2D map as a fallback',
               pages: [
-                { id: 'S01', name: 'LOCO Park masterplan', kind: 'map', h: 42, desc: 'Interactive 2D LOCO Park masterplan: buildings and art objects linked to exhibitions, works and programs.', from: 'P10' },
-                { id: 'F01', name: 'LOCO Park in 3D', kind: 'viewer', h: 110, desc: 'Photoreal 3D LOCO Park (Gaussian Splatting) from drone and ground capture, with hotspots to works, artists and programs; 2D fallback on low-end devices.', from: 'S01' },
+                { id: 'S01', name: 'LOCO Park masterplan', kind: 'map', h: 34, desc: 'Interactive 2D LOCO Park masterplan: buildings and art objects linked to exhibitions, works and programs.', from: 'P10' },
+                { id: 'F01', name: 'LOCO Park in 3D', kind: 'viewer', h: 88, desc: 'Photoreal 3D LOCO Park (Gaussian Splatting) from drone and ground capture, with hotspots to works, artists and programs; 2D fallback on low-end devices.', from: 'S01' },
               ],
             },
           ],
@@ -126,132 +126,132 @@ window.LOCO_DATA = {
           id: 'ex3d', feature: 'exhibits', label: 'Exhibition halls in 3D',
           choices: [
             { id: 'no', label: 'Photo documentation', hours: 2, tiers: ['E', 'S'], note: 'Installation photos on the exhibition page' },
-            { id: 'yes', label: '3D visit of the current exhibition', hours: 26, tiers: ['F'], services: ['scanstore'], note: 'The hall scanned with the show in it; visitors walk it on the exhibition page', pages: [{ id: 'F02', name: 'Exhibition 3D visit', kind: 'viewer', h: 24, desc: '3D visit of one Hall 11 exhibition, linked from the exhibition page.', from: 'P08' }] },
+            { id: 'yes', label: '3D visit of the current exhibition', hours: 21, tiers: ['F'], services: ['scanstore'], note: 'The hall scanned with the show in it; visitors walk it on the exhibition page', pages: [{ id: 'F02', name: 'Exhibition 3D visit', kind: 'viewer', h: 19, desc: '3D visit of one Hall 11 exhibition, linked from the exhibition page.', from: 'P08' }] },
           ],
         },
         {
           id: 'hallhist', feature: 'exhibits', dependsOn: 'ex3d', label: 'Halls over time',
           choices: [
             { id: 'latest', label: 'The current exhibition only', hours: 0, tiers: ['E', 'S', 'F'], note: 'Nothing extra to build: the hall shows the show that is on now' },
-            { id: 'timeline', label: 'Every exhibition, on a timeline', hours: 24, tiers: [], services: ['scanstore', 'hallproc'], note: 'Each show is scanned before it closes; a slider in the hall moves from exhibition to exhibition, and the archive becomes walkable' },
+            { id: 'timeline', label: 'Every exhibition, on a timeline', hours: 19, tiers: [], services: ['scanstore', 'hallproc'], note: 'Each show is scanned before it closes; a slider in the hall moves from exhibition to exhibition, and the archive becomes walkable' },
           ],
         },
         {
           id: 'qr', label: 'Outdoor works',
           choices: [
             { id: 'no', label: 'No QR codes', hours: 0, tiers: ['E', 'S'], note: 'Nothing extra to build: outdoor works have their pages, wall labels carry no codes' },
-            { id: 'qr', label: 'QR code for every work from the CMS', hours: 16, tiers: ['F'] },
+            { id: 'qr', label: 'QR code for every work from the CMS', hours: 13, tiers: ['F'] },
           ],
         },
       ],
     },
     {
-      id: 'programs', name: 'Programs', color: 'sky', hours: 20,
+      id: 'programs', name: 'Programs', color: 'sky', hours: 16,
       pages: [
-        { id: 'P12', name: 'Programs — overview', kind: 'list', h: 4, to: ['P13', 'P16'] },
-        { id: 'P13', name: 'Programs — full calendar', kind: 'list', h: 5, to: ['P14'] },
-        { id: 'P14', name: 'Program detail', kind: 'detail', h: 4, to: ['P15', 'M10'] },
-        { id: 'P15', name: 'Program registration', kind: 'form', h: 5, to: ['P37'] },
+        { id: 'P12', name: 'Programs — overview', kind: 'list', h: 3, to: ['P13', 'P16'] },
+        { id: 'P13', name: 'Programs — full calendar', kind: 'list', h: 4, to: ['P14'] },
+        { id: 'P14', name: 'Program detail', kind: 'detail', h: 3, to: ['P15', 'M10'] },
+        { id: 'P15', name: 'Program registration', kind: 'form', h: 4, to: ['P37'] },
         { id: 'P16', name: 'Past programs archive', kind: 'list', h: 2, to: ['P14'] },
       ],
       decisions: [],
     },
     {
-      id: 'calls', name: 'Open Calls', color: 'yellow', hours: 22,
+      id: 'calls', name: 'Open Calls', color: 'yellow', hours: 17,
       pages: [
-        { id: 'P17', name: 'Open Calls — active call', kind: 'home', h: 5, to: ['P19', 'P21'] },
+        { id: 'P17', name: 'Open Calls — active call', kind: 'home', h: 4, to: ['P19', 'P21'] },
         { id: 'P18', name: 'Open Calls — no active call', kind: 'state', h: 1, to: [] },
-        { id: 'P19', name: 'Open Call detail', kind: 'detail', h: 4, to: ['P20'] },
-        { id: 'P20', name: 'Open Call application', kind: 'form', h: 9, to: ['P37'] },
-        { id: 'P21', name: 'Open Calls archive', kind: 'list', h: 3, to: [] },
+        { id: 'P19', name: 'Open Call detail', kind: 'detail', h: 3, to: ['P20'] },
+        { id: 'P20', name: 'Open Call application', kind: 'form', h: 7, to: ['P37'] },
+        { id: 'P21', name: 'Open Calls archive', kind: 'list', h: 2, to: [] },
       ],
       decisions: [],
     },
     {
-      id: 'studios', name: 'Artist Studios', color: 'pink', hours: 16,
+      id: 'studios', name: 'Artist Studios', color: 'pink', hours: 13,
       pages: [
-        { id: 'P22', name: 'Apply for a Studio', kind: 'detail', h: 6, to: ['P23', 'P24', 'P25'] },
-        { id: 'P23', name: 'Floor plans viewer', kind: 'viewer', h: 4, to: [] },
-        { id: 'P24', name: 'Studio application', kind: 'form', h: 6, to: ['P37'] },
+        { id: 'P22', name: 'Apply for a Studio', kind: 'detail', h: 5, to: ['P23', 'P24', 'P25'] },
+        { id: 'P23', name: 'Floor plans viewer', kind: 'viewer', h: 3, to: [] },
+        { id: 'P24', name: 'Studio application', kind: 'form', h: 5, to: ['P37'] },
       ],
 decisions: [
         {
           id: 'studio3d', feature: 'studios', label: 'Studios in 3D',
           choices: [
             { id: 'plans', label: 'Floor plans only', hours: 0, tiers: ['E', 'S', 'F'], note: 'Nothing extra to build: the floor plans viewer is already one of the screens' },
-            { id: 'scan', label: '3D scan of every studio', hours: 34, tiers: [], services: ['scanstore', 'studioproc'], note: 'Each studio scanned empty, so applicants can walk it before they apply', pages: [{ id: 'F05', name: 'Studio 3D view', kind: 'viewer', h: 24, desc: 'Walk an empty studio in 3D: size, light, walls, doors; opens from the studio page.', from: 'P22' }] },
+            { id: 'scan', label: '3D scan of every studio', hours: 27, tiers: [], services: ['scanstore', 'studioproc'], note: 'Each studio scanned empty, so applicants can walk it before they apply', pages: [{ id: 'F05', name: 'Studio 3D view', kind: 'viewer', h: 19, desc: 'Walk an empty studio in 3D: size, light, walls, doors; opens from the studio page.', from: 'P22' }] },
           ],
         },
         {
           id: 'studiohist', feature: 'studios', dependsOn: 'studio3d', label: 'Studios over time',
           choices: [
             { id: 'latest', label: 'The empty studio only', hours: 0, tiers: ['E', 'S', 'F'], note: 'Nothing extra to build: one scan per studio' },
-            { id: 'timeline', label: 'From artist to artist, on a timeline', hours: 16, tiers: [], services: ['studioproc'], note: 'The studio is scanned when an artist moves in and when they leave; a slider shows how each resident made it their own' },
+            { id: 'timeline', label: 'From artist to artist, on a timeline', hours: 13, tiers: [], services: ['studioproc'], note: 'The studio is scanned when an artist moves in and when they leave; a slider shows how each resident made it their own' },
           ],
         },
       ],
     },
     {
-      id: 'membership', name: 'Membership & payments', color: 'orange', hours: 32,
+      id: 'membership', name: 'Membership & payments', color: 'orange', hours: 26,
       note: 'Online payment via Bank of Georgia or TBC; access codes for studio residents and partners. Bank fees per LOCO’s merchant agreement.',
       pages: [
-        { id: 'P25', name: 'Membership', kind: 'detail', h: 5, to: ['P26', 'P27'] },
-        { id: 'P26', name: 'Join membership / checkout', kind: 'form', h: 11, to: ['P28'] },
-        { id: 'P27', name: 'Activate access code', kind: 'form', h: 12, to: ['M04'] },
-        { id: 'P28', name: 'Payment result', kind: 'state', h: 4, to: ['M04'] },
+        { id: 'P25', name: 'Membership', kind: 'detail', h: 4, to: ['P26', 'P27'] },
+        { id: 'P26', name: 'Join membership / checkout', kind: 'form', h: 9, to: ['P28'] },
+        { id: 'P27', name: 'Activate access code', kind: 'form', h: 10, to: ['M04'] },
+        { id: 'P28', name: 'Payment result', kind: 'state', h: 3, to: ['M04'] },
       ],
       decisions: [
         {
           id: 'billing', label: 'Membership billing',
           choices: [
-            { id: 'once', label: 'One-time payment + expiry reminders', hours: 6, tiers: ['E', 'S'], note: 'Member renews manually' },
-            { id: 'recurring', label: 'Recurring auto-renewal', hours: 30, tiers: ['F'], note: 'Retries, card change', pages: [{ id: 'F03', name: 'Manage subscription', kind: 'form', h: 24, desc: 'Recurring membership: auto-renewal, retries and card change in the member account.', from: 'M11' }] },
+            { id: 'once', label: 'One-time payment + expiry reminders', hours: 5, tiers: ['E', 'S'], note: 'Member renews manually' },
+            { id: 'recurring', label: 'Recurring auto-renewal', hours: 24, tiers: ['F'], note: 'Retries, card change', pages: [{ id: 'F03', name: 'Manage subscription', kind: 'form', h: 19, desc: 'Recurring membership: auto-renewal, retries and card change in the member account.', from: 'M11' }] },
           ],
         },
       ],
     },
     {
-      id: 'tours', name: 'Art Tours', color: 'green', hours: 6,
+      id: 'tours', name: 'Art Tours', color: 'green', hours: 4,
       pages: [
-        { id: 'P29', name: 'Art Tours', kind: 'detail', h: 3, to: ['P30'] },
-        { id: 'P30', name: 'Request a Tour', kind: 'form', h: 3, to: ['P37'] },
+        { id: 'P29', name: 'Art Tours', kind: 'detail', h: 2, to: ['P30'] },
+        { id: 'P30', name: 'Request a Tour', kind: 'form', h: 2, to: ['P37'] },
       ],
       decisions: [],
     },
     {
-      id: 'about', name: 'About, Partners & Sponsors', color: 'lime', hours: 6,
+      id: 'about', name: 'About, Partners & Sponsors', color: 'lime', hours: 4,
       pages: [
-        { id: 'P31', name: 'About', kind: 'text', h: 3, to: ['P32'] },
-        { id: 'P32', name: 'Partners & Sponsors', kind: 'list', h: 3, to: ['P33'] },
+        { id: 'P31', name: 'About', kind: 'text', h: 2, to: ['P32'] },
+        { id: 'P32', name: 'Partners & Sponsors', kind: 'list', h: 2, to: ['P33'] },
       ],
       decisions: [],
     },
     {
-      id: 'utility', name: 'Search, contact & utility pages', color: 'sky', hours: 16, services: ['email', 'newsletter'],
+      id: 'utility', name: 'Search, contact & utility pages', color: 'sky', hours: 13, services: ['email', 'newsletter'],
       pages: [
-        { id: 'P33', name: 'Collaborate / Contact', kind: 'form', h: 6, to: ['P37'] },
-        { id: 'P34', name: 'Search results', kind: 'list', h: 4, to: [] },
+        { id: 'P33', name: 'Collaborate / Contact', kind: 'form', h: 5, to: ['P37'] },
+        { id: 'P34', name: 'Search results', kind: 'list', h: 3, to: [] },
         { id: 'P35', name: 'Legal page template', kind: 'text', h: 2, to: [] },
         { id: 'P36', name: '404 / error', kind: 'state', h: 1, to: ['P01'] },
-        { id: 'P37', name: 'Form confirmation', kind: 'state', h: 3, to: [] },
+        { id: 'P37', name: 'Form confirmation', kind: 'state', h: 2, to: [] },
       ],
       decisions: [
         {
           id: 'search', label: 'Search engine',
           choices: [
-            { id: 'basic', label: 'CMS database search', hours: 4, tiers: [], note: 'No typo tolerance, no instant results' },
-            { id: 'meili', label: 'Meilisearch, EN + GE indexes', hours: 12, tiers: ['E', 'S', 'F'], note: 'Self-hosted on the same server' },
+            { id: 'basic', label: 'CMS database search', hours: 3, tiers: [], note: 'No typo tolerance, no instant results' },
+            { id: 'meili', label: 'Meilisearch, EN + GE indexes', hours: 10, tiers: ['E', 'S', 'F'], note: 'Self-hosted on the same server' },
           ],
         },
       ],
     },
     {
-      id: 'myloco', name: 'My LOCO — member area', color: 'yellow', hours: 22,
+      id: 'myloco', name: 'My LOCO — member area', color: 'yellow', hours: 19,
       pages: [
-        { id: 'M01', name: 'Sign in', kind: 'form', h: 3, to: ['M04'] },
-        { id: 'M02', name: 'Create account', kind: 'form', h: 3, to: ['M04'] },
+        { id: 'M01', name: 'Sign in', kind: 'form', h: 2, to: ['M04'] },
+        { id: 'M02', name: 'Create account', kind: 'form', h: 2, to: ['M04'] },
         { id: 'M03', name: 'Password reset', kind: 'form', h: 2, to: ['M01'] },
-        { id: 'M04', name: 'My LOCO — dashboard', kind: 'dash', h: 4, to: ['M05', 'M06', 'M07', 'M09', 'M11'] },
+        { id: 'M04', name: 'My LOCO — dashboard', kind: 'dash', h: 3, to: ['M05', 'M06', 'M07', 'M09', 'M11'] },
         { id: 'M05', name: 'Registrations & applications', kind: 'list', h: 2, to: [] },
         { id: 'M06', name: 'Benefits & discounts', kind: 'list', h: 1, to: [] },
         { id: 'M07', name: 'Opportunities database', kind: 'list', h: 2, to: ['M08'] },
@@ -265,22 +265,22 @@ decisions: [
         {
           id: 'video', label: 'Video hosting',
           choices: [
-            { id: 'yt', label: 'Unlisted YouTube', hours: 4, tiers: [], note: 'Links can be shared; no member-only protection' },
-            { id: 'mux', label: 'Mux with signed playback', hours: 12, tiers: ['E', 'S', 'F'], services: ['mux'], note: 'Playback only for active members' },
+            { id: 'yt', label: 'Unlisted YouTube', hours: 3, tiers: [], note: 'Links can be shared; no member-only protection' },
+            { id: 'mux', label: 'Mux with signed playback', hours: 10, tiers: ['E', 'S', 'F'], services: ['mux'], note: 'Playback only for active members' },
           ],
         },
       ],
     },
     {
-      id: 'cms', name: 'CMS & administration', color: 'pink', hours: 28,
+      id: 'cms', name: 'CMS & administration', color: 'pink', hours: 22,
       note: 'Payload CMS on PostgreSQL: structured templates, roles, drafts, scheduled publishing, version history.',
       pages: [],
       decisions: [
         {
           id: 'reporting', label: 'Reporting',
           choices: [
-            { id: 'no', label: 'CSV exports', hours: 6, tiers: ['E'], note: 'Members, payments and submissions exported from the CMS' },
-            { id: 'dash', label: 'Admin reporting dashboard', hours: 34, tiers: ['S', 'F'] },
+            { id: 'no', label: 'CSV exports', hours: 5, tiers: ['E'], note: 'Members, payments and submissions exported from the CMS' },
+            { id: 'dash', label: 'Admin reporting dashboard', hours: 27, tiers: ['S', 'F'] },
           ],
         },
       ],
@@ -292,8 +292,8 @@ decisions: [
         {
           id: 'translation', label: 'EN / GE translation',
           choices: [
-            { id: 'ai', label: 'AI draft + manual override', hours: 14, tiers: ['E'] },
-            { id: 'review', label: 'AI draft → in review → approved', hours: 34, tiers: ['S', 'F'] },
+            { id: 'ai', label: 'AI draft + manual override', hours: 11, tiers: ['E'] },
+            { id: 'review', label: 'AI draft → in review → approved', hours: 27, tiers: ['S', 'F'] },
           ],
         },
       ],
@@ -305,45 +305,45 @@ decisions: [
         {
           id: 'concepts', label: 'Visual design',
           choices: [
-            { id: 'one', label: '1 concept + UI kit', hours: 32, tiers: ['E'] },
-            { id: 'many', label: '2–3 concepts + documented design system', hours: 76, tiers: ['S', 'F'] },
+            { id: 'one', label: '1 concept + UI kit', hours: 26, tiers: ['E'] },
+            { id: 'many', label: '2–3 concepts + documented design system', hours: 61, tiers: ['S', 'F'] },
           ],
         },
         {
           id: 'motion', label: 'Motion',
           choices: [
-            { id: 'base', label: 'Base motion', hours: 8, tiers: ['E'] },
-            { id: 'micro', label: 'Micro-interactions', hours: 32, tiers: ['S'] },
-            { id: 'premium', label: 'Premium: card-to-detail, kinetic logo, custom cursor, scroll hero', hours: 48, tiers: ['F'] },
+            { id: 'base', label: 'Base motion', hours: 6, tiers: ['E'] },
+            { id: 'micro', label: 'Micro-interactions', hours: 26, tiers: ['S'] },
+            { id: 'premium', label: 'Premium: card-to-detail, kinetic logo, custom cursor, scroll hero', hours: 38, tiers: ['F'] },
           ],
         },
       ],
     },
     {
-      id: 'delivery', name: 'Delivery & support', color: 'lime', hours: 46, services: ['hosting'],
+      id: 'delivery', name: 'Delivery & support', color: 'lime', hours: 37, services: ['hosting'],
       note: 'Repository, CI, staging, hosting, SEO, analytics, cookie consent, QA, accessibility, documentation, CMS training.',
       pages: [],
       decisions: [
         {
           id: 'who', feature: 'shared', dependsOnAny: ['artworks.scan', 'exhibitions.ex3d', 'exhibitions.park=3d', 'studios.studio3d'], label: 'Who scans',
           choices: [
-            { id: 'team', label: 'LOCO team', hours: 6, tiers: ['E', 'S', 'F'], note: 'We train 1–2 people from the LOCO team: preparing the session, a full run-through on their works, a demo of the result on the site' },
-            { id: 'members', label: 'Team + community members', hours: 20, tiers: [], note: 'The team training, plus a membership feature: members scan their own works and upload them from My LOCO, within a monthly quota or at a price per scan' },
+            { id: 'team', label: 'LOCO team', hours: 5, tiers: ['E', 'S', 'F'], note: 'We train 1–2 people from the LOCO team: preparing the session, a full run-through on their works, a demo of the result on the site' },
+            { id: 'members', label: 'Team + community members', hours: 16, tiers: [], note: 'The team training, plus a membership feature: members scan their own works and upload them from My LOCO, within a monthly quota or at a price per scan' },
           ],
         },
         {
           id: 'proc', feature: 'shared', dependsOnAny: ['artworks.scan', 'exhibitions.ex3d', 'exhibitions.park=3d', 'studios.studio3d'], label: 'Processing and storage',
           choices: [
-            { id: 'cloud', label: 'Cloud', hours: 6, tiers: ['E', 'S', 'F'], services: ['scansrc'], note: 'Storage buckets, the processing queue, the CDN and private links set up in the cloud; pay per processed work' },
-            { id: 'hybrid', label: 'Hybrid: PC + NAS in the residence, results in the cloud', hours: 40, tiers: [], oneTime: true, services: ['scanbackup'], note: 'Sources and processing for every scan (works, park, halls, studios) stay in the residence; only the results go to the cloud for the site and members' },
+            { id: 'cloud', label: 'Cloud', hours: 5, tiers: ['E', 'S', 'F'], services: ['scansrc'], note: 'Storage buckets, the processing queue, the CDN and private links set up in the cloud; pay per processed work' },
+            { id: 'hybrid', label: 'Hybrid: PC + NAS in the residence, results in the cloud', hours: 32, tiers: [], oneTime: true, services: ['scanbackup'], note: 'Sources and processing for every scan (works, park, halls, studios) stay in the residence; only the results go to the cloud for the site and members' },
           ],
         },
         {
           id: 'support', label: 'Support after launch',
           choices: [
-            { id: '30', label: '10 h over 6 months', hours: 10, tiers: ['E'] },
-            { id: '60', label: '30 h over 6 months', hours: 30, tiers: ['S'] },
-            { id: '90', label: '40 h over 6 months', hours: 40, tiers: ['F'] },
+            { id: '30', label: '10 h over 6 months', hours: 8, tiers: ['E'] },
+            { id: '60', label: '30 h over 6 months', hours: 24, tiers: ['S'] },
+            { id: '90', label: '40 h over 6 months', hours: 32, tiers: ['F'] },
           ],
         },
       ],
