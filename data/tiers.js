@@ -8,14 +8,14 @@
  *   services– monthly third-party costs the group always needs.
  *   decisions[].choices[] – alternatives; `tiers` lists which tiers use that choice by default
  *             (empty = possible alternative, not part of any tier); `pages` = extra screens it adds.
- * Check: Essential 287 h, Signature 457 h, Flagship 637 h (all hours cut by ~28 % on 1 Dec 2026: first 20 %, then 10 % more; before: 400 / 636 / 884).
+ * Check: Essential 276 h, Signature 446 h, Flagship 626 h (Artwork Archive iframe embed is the default since 22 Dec 2026; before: 287 / 457 / 637 with the scheduled import).
  */
 window.LOCO_DATA = {
   rate: 25,
   hoursPerWeek: 70,
   supportMonths: 6, // support after launch: a pool of hours used over these months
   tiers: [
-    { id: 'E', name: 'Essential', price: 7200, weeks: 6, color: 'lime' },
+    { id: 'E', name: 'Essential', price: 7000, weeks: 6, color: 'lime' },
     { id: 'S', name: 'Signature', price: 10800, weeks: 8, color: 'sky' },
     { id: 'F', name: 'Flagship', price: 14400, weeks: 12, color: 'orange' },
   ],
@@ -73,8 +73,8 @@ window.LOCO_DATA = {
         {
           id: 'aa', label: 'Artwork Archive data',
           choices: [
-            { id: 'embed', label: 'Embed widget', hours: 3, tiers: [], note: 'Artwork Archive’s own look; no LOCO filters, search or EN / GE' },
-            { id: 'import', label: 'Scheduled import into CMS', hours: 14, tiers: ['E', 'S', 'F'], note: 'LOCO keeps entering data only in Artwork Archive; CSV as fallback' },
+            { id: 'embed', label: 'Embed widget', hours: 3, tiers: ['E', 'S', 'F'], note: 'Artwork Archive’s own look; no LOCO filters, search or EN / GE' },
+            { id: 'import', label: 'Scheduled import into CMS', hours: 14, tiers: [], note: 'LOCO keeps entering data only in Artwork Archive; CSV as fallback' },
             { id: 'api', label: 'Direct API', hours: 19, tiers: [], note: 'Only if Artwork Archive grants API access' },
           ],
         },
